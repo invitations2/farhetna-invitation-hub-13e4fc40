@@ -1,0 +1,33 @@
+# Roadmap
+
+- [x] Contact/payment replaced everywhere: WhatsApp 01060692738, Vodafone Cash 01095777342 instead of InstaPay, Facebook link instead of Instagram.
+- [x] Site renamed to رُوزا (Roza in English text); prices on the four rebuilt pages are in Egyptian pounds.
+- [x] Language switch (EN) works on home, birthday, sebou, memories, the designer and the 22 bilingual design demos.
+- [ ] No English version exists for 7 design demos (blue-hydrangea, enchanted-palace, ivory-lace-royal, olive-grove, pearl-silk, unwritten-story, yaqout), the magazine page, the album order page (`public/memories/designs.html`) and the album guest demo; the source site has none either. Translate only if the user asks.
+- [ ] Old address farhetnainvite.com still shows in the designer's link field, the album QR card and some share-image tags; replace once the user's own address is known.
+- [ ] Confirm the mirrored pages (`/studio.html`, `/<design>/index.html`) are served after publishing (only checked in preview).
+- [ ] The couple's own gift field in the designer still says InstaPay (it is the couple's account, not the shop's); change only if the user asks.
+- [x] Owner signed up and is admin on her own Supabase; a small ✿ link at the bottom of the home page opens /auth → /orders.
+- [x] Imported from GitHub into this project; database, upload storage and email sign-in set up on this project's backend, designer/demos repointed to it.
+- [x] Tested all pages and the order/upload flow; fixed missing album demo images and disabled email sign-in. Remaining problems are the open items above.
+- [x] Home screen rebuilt in the pink rose look from the owner's reference (new background, real text and buttons on top); bottom of the site is pink; prices set to 150 (premium) / 100 (others).
+- [ ] Bundle prices (5 invitations 400, 10 for 600, 50 for 899), custom design 450 and prices shown outside Egypt are unchanged and no longer fit the 100/150 prices; waits on the owner's new numbers.
+- [ ] Reference image also shows an English "ROZA RSVP" logo with a rose; the site still shows the رُوزا logo. Change only if the owner asks.
+- [x] Backend moved from Lovable Cloud to the owner's own Supabase project (lamsa design); all pages repointed and the order, upload and media flow re-tested there.
+- [ ] Two old test orders (roza-check-20261213, roza-audit-20261214, priced in dollars) and two test albums sit in the owner's database; delete only if she asks.
+- [ ] Owner wants visitors served from GitHub: GitHub Pages cannot run this site's server parts; waits on her choice between publishing on Lovable or an outside host fed from GitHub.
+- [x] Imported again from GitHub into a new project (Dec 16); owner confirmed the backend stays on her own Supabase. The three home images were re-saved in this project.
+- [ ] Owner must connect her Supabase project (lamsa design) to this project in Settings → General → External Supabase; until then uploaded photos/songs do not show through the site, album cleanup fails and the server cannot check sign-in. Re-test those after she connects.
+- [x] Eight new cinematic wedding templates (same ideas as farahna.net, own artwork and code) built as separate preview pages for the owner's review; not yet in the designer or on the home page.
+- [x] The eight cinematic templates and the review page were opened in a browser: every opening film plays to the invitation; sections, reply form and Arabic/English checked on one template (shared engine). Music was not listened to.
+- [ ] After the owner approves them: add the eight templates to the designer (studio.html), inv-data.js (so real orders get their link, replies and English names), prices, i18n and the home page.
+- [ ] Owner rejected the eight cinematic templates (Dec 17): motion too slow and no moving bride and groom. farahna.net's templates use real video (an 8-10 s `opening.mp4` of an animated 3D-style couple, then a ~15 s looping `hero.mp4` behind the names), 720x1280. Rebuild: generate our own start frames + video clips with different ideas, add video support to `public/cine/cine.js` (opening video, then looping hero video; stills stay as poster/fallback). Waits on the owner's approval of the credit cost (about 5 credits per template at 720p; balance was 0.60 on Dec 17).
+- [x] Rose Arrival rebuilt with real video (Dec 19): 8 s opening of the couple on a scooter, then a looping background behind the names. Owner asked for more in the same way.
+- [ ] Cupid's Balcony (Dec 20): 8 s proposal opening video is in; the background behind the names is still a still image (`img/hero.webp`). The moving loop (5 s, 720p, about 1.4 credits, start and end frame = that image, source still recoverable with `lovable jobs get image_64gdef0gra9kkvmrbr54s0zvk2`) waits on credits; then add `"src": "hero.mp4"` to its `hero` config.
+- [ ] Six templates still use the old still-image openings: midnight-fairytale, the-proposal, golden-majlis, burgundy-palace, sealed-chapter, swan-twilight (about 4 credits each).
+- [x] Imported again from GitHub (invitations2/farhetna-invitation-hub-24596a9e) into a new project (Dec 25); owner confirmed again the backend stays on her own Supabase.
+- [ ] The three home images (`src/assets/roza-*.asset.json`) point at the previous project's storage and cannot be read from this one; they need re-saving here (original files or new ones).
+- [ ] Guest invitation link must show the invitation at once, without the home page and the designer flashing first (Dec 25).
+- [ ] Owner reports a problem with the site background after uploading to outside hosting (Dec 25); find which background and fix.
+- [ ] Song uploaded by the customer uploads fine but does not play when the invitation link is opened (Dec 25); find the cause and fix.
+- [ ] Site and invitations load slowly after uploading to hosting (Dec 25); measure what is heavy and make it faster.

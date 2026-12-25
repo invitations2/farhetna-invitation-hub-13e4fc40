@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>رُوزا | دعوة</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#f7efe6;color:#6d1f2f;font-family:"Aref Ruqaa","Amiri",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:1.6rem;text-align:center;padding:30px}
+small{font-family:Cairo,system-ui,sans-serif;font-size:.95rem;color:#8a6b6f}
+</style>
+</head>
+<body>
+<div id="box">💌<div>بنجهّز الدعوة…</div></div>
+<!-- Guest link landing: /<slug> lands here. It reads the invitation and opens its design page straight away,
+     so guests never see the home page or the designer. DIRS must list the same designs as SIG in studio.html
+     (src/test/guest-link.test.ts checks it). Designs not listed here are drawn by studio.html itself. -->
+<script>
+(function(){
+  var SB_URL="https://omstbitkttkcwnaaotgc.supabase.co",SB_KEY="sb_publishable_TcePzXV7JKvbiFSvv4zQnw_F0DFKvAG";
+  var DIRS={bbl:"burgundy-bloom",ilr:"ivory-lace-royal",pls:"pearl-silk",bhy:"blue-hydrangea",uws:"unwritten-story",bgd:"blushing-garden",yqt:"yaqout",enp:"enchanted-palace",rar:"rose-arrival",cpd:"cupid-balcony",pgt:"palace-gate",snd:"sunset-doors",swp:"swan-palace",rvl:"rose-veil",sgp:"sage-peony",sgm:"sage-meadow",ilt:"ivory-lantern",tsn:"terracotta-sunset",azl:"azure-lake",gdc:"golden-calla",sga:"sage-arch",bsw:"blush-swan",olg:"olive-grove",bdy:"birthday-balloons",bdn:"birthday-gold",sbg:"sebou-girl",ssg:"sebou-story-girl",ssb:"sebou-story-boy",sbb:"sebou-boy",rbw:"rabee-her",rbm:"rabee-him"};
+  var box=document.getElementById("box");
+  function say(t,s){box.innerHTML="💌<div>"+t+"</div>"+(s?"<small>"+s+"</small>":"");}
+  var m=location.hash.match(/[#&]s=([a-z0-9-]+)/i)||location.search.match(/[?&]s=([a-z0-9-]+)/i);
+  if(!m){location.replace("/");return;}
+  var slug=m[1].toLowerCase();
+  fetch(SB_URL+"/rest/v1/rpc/get_invite",{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_slug:slug})})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(d){
+      if(!d)throw 0;
+      if(d._disabled){say("الدعوة دي مش متاحة حاليًا","كلّم صاحب الدعوة");return;}
+      if(d._pending){say("الدعوة قيد التجهيز","هتكون جاهزة خلال وقت قصير، جرّب تفتحها تاني بعد شوية 🤍");return;}
+      var dir=DIRS[d.tpl];
+      if(!dir){location.replace("/studio.html#s="+slug);return;}
+      d._slug=slug;
+      var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+      location.replace("/"+dir+"/index.html#d="+b);
+    })
+    .catch(function(){say("الدعوة دي مش موجودة","اتأكد من اللينك أو كلّم صاحب الدعوة");});
+})();
+</script>
+</body>
+</html>
