@@ -616,8 +616,8 @@ $("mic").onclick=function(){$("vErr").textContent="";if(rec&&rec.state==="record
 $("vRedo").onclick=function(){vBlob=null;$("vAfter").classList.add("hide");$("mic").classList.remove("hide");wave.classList.remove("hide");$("vstat").textContent=t("tapRec");$("vErr").textContent=""};
 $("vSend").onclick=function(){var n=$("vName").value.trim(),b=this;$("vErr").textContent="";if(n.length<2){$("vErr").textContent=t("errName");$("vName").focus();return}if(!vBlob)return;
   if(MODE!=="live"||!D.slug){$("vErr").textContent=MODE==="preview"?t("prevNote"):t("demoNote");return}
-  b.disabled=true;var ext=/mp4|aac|m4a/.test(vType)?"m4a":"webm",path="voices/"+D.slug+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,10)+"."+ext;
-  upload("songs",path,vBlob,ext==="m4a"?"audio/mp4":"audio/webm").then(function(){return rpc("add_guest_voice",{p_slug:D.slug,p_name:n,p_path:path})})
+  b.disabled=true;var ext=/mp4|aac|m4a/.test(vType)?"m4a":"webm",path;
+  rpc("reserve_invitation_upload",{p_bucket:"songs",p_slug:D.slug,p_extension:ext,p_guest:true}).then(function(r){path=JSON.parse(r);return upload("songs",path,vBlob,ext==="m4a"?"audio/mp4":"audio/webm")}).then(function(){return rpc("add_guest_voice",{p_slug:D.slug,p_name:n,p_path:path})})
   .then(function(){$("vAfter").classList.add("hide");$("vstat").textContent=t("voiceSent")}).catch(function(){$("vErr").textContent=t("failSend")}).then(function(){b.disabled=false})};
 
 /* ---------- guest photos (same album the bride already sees in the studio) ---------- */
@@ -629,8 +629,8 @@ $("pIn").onchange=function(e){var fs=[].slice.call(e.target.files);e.target.valu
   fs.slice(0,20).reduce(function(p,f){return p.then(function(){return shrink(f).then(function(b){files.push({b:b,u:URL.createObjectURL(b)})}).catch(function(){})})},Promise.resolve()).then(drawThumbs)};
 $("pSend").onclick=function(){var n=$("pName").value.trim(),b=this;$("pErr").textContent="";if(n.length<2){$("pErr").textContent=t("errName");$("pName").focus();return}
   if(MODE!=="live"||!D.slug){$("pErr").textContent=MODE==="preview"?t("prevNote"):t("demoNote");return}
-  b.disabled=true;files.filter(function(f){return!f.dn}).reduce(function(p,f){return p.then(function(){var path="guests/"+D.slug+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,10)+".jpg";
-    return upload("photos",path,f.b,"image/jpeg").then(function(){return rpc("add_guest_photo",{p_slug:D.slug,p_name:n,p_path:path})}).then(function(){f.dn=1;drawThumbs()})})},Promise.resolve())
+  b.disabled=true;files.filter(function(f){return!f.dn}).reduce(function(p,f){return p.then(function(){var path;
+    return rpc("reserve_invitation_upload",{p_bucket:"photos",p_slug:D.slug,p_extension:"jpg",p_guest:true}).then(function(r){path=JSON.parse(r);return upload("photos",path,f.b,"image/jpeg")}).then(function(){return rpc("add_guest_photo",{p_slug:D.slug,p_name:n,p_path:path})}).then(function(){f.dn=1;drawThumbs()})})},Promise.resolve())
   .then(function(){$("pErr").textContent=t("photosSent");files=[];setTimeout(drawThumbs,2500)}).catch(function(){$("pErr").textContent=t("failSend")}).then(function(){b.disabled=false})};
 
 render();
