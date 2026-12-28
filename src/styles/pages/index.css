@@ -507,7 +507,7 @@ button {
 
 /* ===== entrance choreography ===== */
 .js .l-mid{animation:fade 1.2s ease both}
-.js .l-top{animation:envIn 2.2s cubic-bezier(.16,.8,.24,1) .15s both}
+.js .l-top{animation:envIn .8s cubic-bezier(.16,.8,.24,1) both}
 .js .sweep{animation:sweep 2.4s ease-in-out 1.6s both,sweep 3s ease-in-out 9s infinite}
 .js .glint::after{animation:glint 1.6s ease-in-out 2.6s both,glint 1.6s ease-in-out 7s infinite}
 .js .ib{animation:fade 1s ease .9s both}

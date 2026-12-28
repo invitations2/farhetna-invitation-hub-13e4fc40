@@ -2,7 +2,7 @@ import { useSiteLanguage } from "@/hooks/use-site-language";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 
-const heroRoses = { url: "/home/hero-roses.webp" };
+const heroRoses = { url: "/home/hero-envelope.webp" };
 const closingScene = { url: "/home/closing-scene.webp" };
 const pinkSatinBand = { url: "/home/pink-satin-band.webp" };
 import type { MouseEvent as ReactMouseEvent } from "react";
