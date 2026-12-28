@@ -2,9 +2,9 @@ import { useSiteLanguage } from "@/hooks/use-site-language";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 
-import heroRoses from "@/assets/roza-hero-roses.webp.asset.json";
-import closingScene from "@/assets/roza-closing-scene.webp.asset.json";
-import pinkSatinBand from "@/assets/roza-pink-satin-band.webp.asset.json";
+const heroRoses = { url: "/home/hero-roses.webp" };
+const closingScene = { url: "/home/closing-scene.webp" };
+const pinkSatinBand = { url: "/home/pink-satin-band.webp" };
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
@@ -743,7 +743,7 @@ function ImportedSection12() {
         <a className="c7-btn rv7 items-center rounded-[999px] inline-flex font-medium gap-[14px] justify-center min-h-[56px] overflow-hidden no-underline w-[min(84vw,340px)]" style={{ transitionDelay: "0.4s" }} href="/studio.html"><svg className="wand fill-none w-[24px]" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L15 9" /><path d="M14 6.5l1-2.5 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1z" /><path d="M19 13l.5-1.2.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5z" /></svg>ابدئي التصميم الآن<svg className="chev fill-none w-[18px]" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></a>
       </div>
       <div className="c7-scene rv7 block overflow-hidden relative w-full [@media(min-width:900px)]:col-start-1 [@media(min-width:900px)]:col-end-[-1] [@media(min-width:900px)]:row-start-1 [@media(min-width:900px)]:max-w-[1200px]" style={{ transitionDelay: "0.5s" }}>
-        <img className="left-0 max-w-none object-cover absolute top-0 [object-position:50%_60%]" src={closingScene.url} alt="علبة دبل وردي وشمعة وورد بينك وكارت دعوة بشريطة ساتان بينك" loading="lazy" width="1199" height="915" />
+        <img className="left-0 max-w-none object-cover absolute top-0 [object-position:50%_60%]" src={closingScene.url} alt="علبة دبل وردي وشمعة وورد بينك وكارت دعوة بشريطة ساتان بينك" loading="lazy" width="1200" height="900" />
         <span className="c7-flame aspect-[1] rounded-[50%] mix-blend-screen pointer-events-none absolute top-[calc(428/915_*_100%)] w-[16%]" aria-hidden="true" />
       </div>
       <div className="c7-quote rv7 relative [border-radius:50%_50%_0_0/46px_46px_0_0] [@media(min-width:900px)]:col-start-1 [@media(min-width:900px)]:col-end-[-1]" style={{ transitionDelay: "0.6s" }}>
