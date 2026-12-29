@@ -34,3 +34,4 @@
 - [x] Home background replaced with the owner's envelope picture (text and buttons removed from it) and the 34 template card pictures halved in size (Dec 29, checked in the preview browser).
 - [ ] None of the fixes are on the live Cloudflare site: it builds from the old GitHub repository (invitations2/farhetna-invitation-hub-24596a9e), which this project is not connected to. Owner must connect this project to GitHub (creates a new repository) and point Cloudflare Pages at it, or publish from Lovable.
 - [ ] Owner's reference picture shows 299 جنيه; the site says 100. Change only if she confirms the new price.
+- [x] Sample invitation in the phone on the home page now shows Cupid's Balcony (owner's choice, Dec 29; `public/home/sample-invite.webp`).

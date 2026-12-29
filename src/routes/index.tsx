@@ -471,7 +471,7 @@ function ImportedSection5() {
     <section className="get8 max-w-[620px]" aria-labelledby="get8T">
       <div className="g8card items-center rounded-[24px] text-[#fbf1e6] grid gap-[6px] grid-cols-[38%_1fr]">
         <div className="g8ph">
-          <img className="border-[5px] border-solid border-[#1e1416] rounded-[22px] h-auto w-full" src="/site-assets/a814e63d4ed30ec1.webp" alt="" loading="lazy" decoding="async" width="720" height="1440" />
+          <img className="border-[5px] border-solid border-[#1e1416] rounded-[22px] h-auto w-full" src="/home/sample-invite.webp" alt="" loading="lazy" decoding="async" width="540" height="1080" />
         </div>
         <div className="g8t">
           <h2 className="text-[#fff6ea] text-[21px] font-bold" id="get8T">هتاخدي إيه؟</h2>
