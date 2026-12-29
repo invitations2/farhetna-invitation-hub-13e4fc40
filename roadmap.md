@@ -31,3 +31,6 @@
 - [x] Home background missing on Cloudflare: its images were Lovable CDN pointers that outside hosting cannot serve; now local files (Dec 28).
 - [ ] Song/photo upload fixed in code (uploads now reserve their path first; Dec 25). Playing them on Cloudflare still needs the owner to add SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SUPABASE_SERVICE_ROLE_KEY in Cloudflare Pages → Settings → Variables and Secrets and redeploy; re-test on https://farhetna-invitation-hub-24596a9e.pages.dev after that.
 - [x] Speed (Dec 25-28): designer page cut from 6 MB to under 0.5 MB (pictures moved to `public/studio-img/`), Cloudflare cache rules added, home images compressed. Not yet measured on the live Cloudflare site (changes not deployed there yet).
+- [x] Home background replaced with the owner's envelope picture (text and buttons removed from it) and the 34 template card pictures halved in size (Dec 29, checked in the preview browser).
+- [ ] None of the fixes are on the live Cloudflare site: it builds from the old GitHub repository (invitations2/farhetna-invitation-hub-24596a9e), which this project is not connected to. Owner must connect this project to GitHub (creates a new repository) and point Cloudflare Pages at it, or publish from Lovable.
+- [ ] Owner's reference picture shows 299 جنيه; the site says 100. Change only if she confirms the new price.
